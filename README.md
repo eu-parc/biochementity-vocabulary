@@ -2,6 +2,12 @@
 
 This repository implements a staged vocabulary workflow for biochementities:
 
+## The vocabulary as RDF
+
+The whole Biochemical and Chemical Entity Vocabulary is available as one Turtle file: <https://eu-parc.github.io/biochementity-vocabulary/vocabulary.ttl>. It holds the vocabulary's metadata (description, licence, publisher, repository, keywords, preferred prefix and namespace) and every approved term as Nanodash shows it, each as stated in its current nanopublication.
+
+The `pages.yaml` workflow builds it from the nanopub network with [`scripts/export_vocabulary_rdf.py`](scripts/export_vocabulary_rdf.py), on every push to `main` and weekly, and publishes it with the GitHub Pages site. To build it locally: `uv run --no-project --with rdflib python scripts/export_vocabulary_rdf.py biochem --output vocabulary.ttl`.
+
 ## Proposing a new biochementity
 
 1. All new biochementity info can be added to one or more `*.yaml` files following this structure. This is a minimal example for such a `*.yaml`. The full contract is the json-schema in [schema/dropbox-biochementity.schema.json](schema/dropbox-biochementity.schema.json), with a worked example in [schema/dropbox-biochementity.example.yaml](schema/dropbox-biochementity.example.yaml).
